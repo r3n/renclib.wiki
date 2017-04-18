@@ -118,3 +118,5 @@ So, looking at our POP3 protocol, we see how a READ is handled.
 Note that exiting the awake handler after each read event, checking to see if we have the end of email sequence, and if not, doing another WAIT with a read tcp-port has the dual problems of being inefficient and not working.
 
 In conclusion, we can say that after the initial open and connect sequences we are basically in a write data, and receive a response sequence.  So, we only exit the awake function with a true after a READ event, and only when we have decided we have received all the data that we are expecting.  The only other times to exit the awake handler is after an ERROR or CLOSE event.
+
+Notes: A lower level explanation of the write and read functions working is on the [rebol.net wiki](https://github.com/revault/rebol-wiki/wiki/TCP-Port-Details)
