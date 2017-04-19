@@ -117,6 +117,25 @@ So, looking at our POP3 protocol, we see how a READ is handled.
 
 Note that exiting the awake handler after each read event, checking to see if we have the end of email sequence, and if not, doing another WAIT with a read tcp-port has the dual problems of being inefficient and not working.
 
-In conclusion, we can say that after the initial open and connect sequences we are basically in a write data, and receive a response sequence.  So, we only exit the awake function with a true after a READ event, and only when we have decided we have received all the data that we are expecting.  The only other times to exit the awake handler is after an ERROR or CLOSE event.
+In summary, we can say that after the initial open and connect sequences we are basically in a write data, and receive a response sequence.  So, we only exit the awake function with a true after a READ event, and only when we have decided we have received all the data that we are expecting.  The only other times to exit the awake handler is after an ERROR or CLOSE event.
+
+One additional point needs mentioning.  The remote host can close their side of the connection at any time even when we are in the middle of a read or write operation.  If we receive a CLOSE event, it won't be processed until after we have finished our eg. write and this is going to cause an error.
+
+_A lost connection at the socket level is detected by recv() or by a send() error._
+
+So, therefore to improve the robustness of our software, we need to trap both network reads and writes.
+
+        wrote [
+            either empty? port/locals [
+                close port
+            ][
+                if trap? [send-chunk port][
+                    print ["Closed in wrote event " now/precise]
+                    close port
+                ]
+            ]
+        ]
+
+So, in this example from a tiny [webserver](https://github.com/r3n/renclib/blob/master/scripts/mini-shttpd.reb) we are sending out 32 kb chunks of data.  We introduce the trap? check to make that the remote connection has not closed since we last wrote out some data.
 
 Notes: A lower level explanation of the write and read functions working is on the [rebol.net wiki](https://github.com/revault/rebol-wiki/wiki/TCP-Port-Details)
