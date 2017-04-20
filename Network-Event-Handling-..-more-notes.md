@@ -44,7 +44,7 @@ Network events are associated with a port, and are handled by a function that is
 	    ] [true]
 	]    
 
-As you can see the EVENT has a field which contains the PORT where the EVENT was generated.  Rebol knows therefore which port awake handler needs to see this EVENT and passes the whole EVENT to the awake function.  EVENTs are only passed to the awake function after the port is added to the list of active ports (system/ports/wait-list) by using WAIT
+As you can see the EVENT has a field which contains the PORT where the EVENT was generated. The events are kept in an event queue and they are passed to their respective ports and awake handlers during a WAIT. 
 
     unless port? wait [tcp-port port/spec/timeout] [
             FAIL "timeout on tcp-port"
@@ -83,7 +83,7 @@ If you look at each EVENT, you will see it ends in a boolean value.
 	            true
 	        ]
 
- That value is returned by the awake function. If the value is true, then the port is then removed from the list of active ports, and no more events can be processed.  To restart processing new events, you have to WAIT again on the port, which is still connected, and that WAIT is done outside the awake handler.
+That value is returned by the awake function, and if the value is true ( i.e. not false or blank) then the WAIT function exits and the event queue is no longer processed. To restart processing new events, you have to WAIT again on the port, which is still connected.  WAIT is done outside the awake handler not inside otherwise you risk recursion and a stack overflow.
 
 So the question arises, how do you decide when to exit with a TRUE, and when to exit with a FALSE.  
 
@@ -138,4 +138,13 @@ So, therefore to improve the robustness of our software, we need to trap both ne
 
 So, in this example from a tiny [webserver](https://github.com/r3n/renclib/blob/master/scripts/mini-shttpd.reb) we are sending out 32 kb chunks of data.  We introduce the trap? check to make that the remote connection has not closed since we last wrote out some data.
 
-Notes: A lower level explanation of the write and read functions working is on the [rebol.net wiki](https://github.com/revault/rebol-wiki/wiki/TCP-Port-Details)
+Notes: A lower level explanation of the write and read functions are found in the list below.
+
+Links:
+
+* [TCP Port details](https://github.com/revault/rebol-wiki/wiki/TCP-Port-Details)
+
+* [TCP Port examples](https://github.com/revault/rebol-wiki/wiki/TCP-Port-Examples)
+
+* [TCP Port open details](https://github.com/revault/rebol-wiki/wiki/TCP-Port-Open-Issue)
+
