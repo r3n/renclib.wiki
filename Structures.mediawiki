@@ -1,5 +1,7 @@
+Author: Zeng Shixin https://github.com/zsx/r3/wiki
+
 == Struct! in R3 ==
-Struct! defines how data is mapped to C from rebol. The design is aimed to address all limitations documented [here https://github.com/gchiu/rebol.net/blob/master/wikipedia/DLL%20Interface.wiki] and is subject to change.
+Struct! defines how data is mapped to C from rebol. The design is aimed to address all limitations documented https://github.com/gchiu/rebol.net/blob/master/wikipedia/DLL%20Interface.wiki and is subject to change.
 
 === Creation ===
 Data types supported by struct! include fixed-size integers (uint8, int8, uint16, int16, uint32, int32, uint64, int64), floating point numbers, pointer, and nested struct!. Only fixed-size integers are supported because of variation in the sizes of integers in compilers.
