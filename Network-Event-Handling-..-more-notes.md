@@ -148,3 +148,4 @@ Links:
 
 * [TCP Port open details](https://github.com/revault/rebol-wiki/wiki/TCP-Port-Open-Issue)
 
+   > Correction from [Shixin](http://chat.stackoverflow.com/transcript/message/36724050#36724050): If the awake of any port returns true, the port is added to waked list, which makes awake of system port return true, and then Awake_System returns 1, Wait_Ports then stops waiting and returns true‌​, finally, WAIT returns the waked port
