@@ -97,7 +97,7 @@ All fields in the struct! will densely stored, which means no padding in between
  };
  </nowiki>
 
-The correpsonding rebol struct needs to be:
+The corresponding rebol struct needs to be:
  <nowiki>
  make struct! [
     i [int8]
@@ -109,7 +109,7 @@ The correpsonding rebol struct needs to be:
 === Memory Access ===
 In some cases, direct memory access is required, e.g. as an argument to the callback function, and the callback might be required to update the argument. This is handled by using struct attributes "raw-memory", whose value is the memory location, and access to the struct will have same effects as accessing the memory directly (changing struct members will change memory content). Examples:
  <nowiki>
-    a: memory-location ;has to be an valid memory location, or interpreter could crash.
+    a: memory-location ;has to be a valid memory location, or interpreter could crash.
     i: make struct! compose/deep [
         [raw-memory: (a)]
         i [int32]
@@ -163,7 +163,7 @@ They can also be modified by:
  == "make struct! [a: [uint8 [2]] [1 2]]"
  </nowiki>
 
-* reflect sturct! word
+* reflect struct! word
  <nowiki>
  >> a: make struct! [a: [uint8 [2]] [1 2]]
  >> spec-of a
@@ -172,7 +172,7 @@ They can also be modified by:
  == #{0102}
  </nowiki>
 
-* length? stuct!, the length of the binary content
+* length? struct!, the length of the binary content
  <nowiki>
  >> length? a ; same as length? values-of a
  == 2
