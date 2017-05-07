@@ -22,6 +22,8 @@ The current identity is stored in system/user/identity and takes the form of an 
       ]
     ]
 
+The fqdn stands for _fully qualified domain name_ and is required by some email services such as gmail before you can send email.  You can also use your current IPV4 address from services such as http://www.ip-adress.eu/ and either use the IPV4 address, or the reverse DNS value below that.
+
 These values are used by __send__ eg. 
 
     send andreas@gmail.com "where are you?" 
