@@ -2,9 +2,9 @@
 
 You can enable email by the following sequence
 
-   import <smtp>
-   import <pop3>
-   do <send>
+    import <smtp>
+    import <pop3>
+    do <send>
 
 # Identity
 
@@ -35,7 +35,7 @@ Other identities are stored in system/user/identities eg.
         clear [me@somewhere.net.nz "smtp.clear.net.nz" "pop.clear.net.n" "me" "password" "clear.net.nz"]
     ]
 
-So, to switch identities, it's as simple as
+So, to switch identities to my gmail profile, it's as simple as
 
     set-net select system/user/identities 'gmail
 
