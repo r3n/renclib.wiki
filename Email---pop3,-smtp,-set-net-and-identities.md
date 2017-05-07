@@ -1,3 +1,11 @@
+# Email
+
+You can enable email by the following sequence
+
+   import <smtp>
+   import <pop3>
+   do <send>
+
 # Identity
 
 The current identity is stored in system/user/identity and takes the form of an object!
