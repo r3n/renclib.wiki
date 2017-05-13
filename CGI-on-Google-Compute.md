@@ -118,6 +118,10 @@ and for Rebol2
 
     #!/sbin/rebol -cs
 
+## Examples
+
+See [stackoverflow](http://stackoverflow.com/questions/14123618/how-to-write-a-hello-world-cgi-with-rebol-3) and the rebol.org libraries for rebol2 examples
+
 ## Logs
 
 If things go wrong, check the Apache2 logs
