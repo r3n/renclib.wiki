@@ -31,6 +31,10 @@ I used the BitVise SSH Client to access my instance. My user name is Graham as i
 
 - Apache config files are at /etc/apache2
 
+- Web pages are at /var/www/html/
+
+- We want CGI at /var/www/cgi-bin/
+
 ## Configure CGI
 
 At the end of the file /etc/apache2/apache2.conf add this line 
