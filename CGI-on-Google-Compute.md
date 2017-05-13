@@ -6,7 +6,7 @@ This document explains briefly how to install rebol variants as CGI on a Google 
 
 Before you do anything else, create your secret and public keys.  Follow these [instructions](https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys#createsshkeys) to create your keys.
 
-In linux the keys are found at ~/.ssh and are my-ssh-key (private)  my-ssh-key.pub (public)
+In linux the keys are found at `~/.ssh` and are my-ssh-key (private)  my-ssh-key.pub (public)
 
 ## Setup the VM
 
