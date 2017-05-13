@@ -31,26 +31,26 @@ I used the BitVise SSH Client to access my instance. My user name is Graham as i
 
 - Apache config files are at /etc/apache2
 
-- Web pages are at /var/www/html/
+- Web pages are at `/var/www/html/`
 
-- We want CGI at /var/www/cgi-bin/
+- We want CGI at `/var/www/cgi-bin/`
 
 ## Configure CGI
 
-At the end of the file /etc/apache2/apache2.conf add this line 
+At the end of the file `/etc/apache2/apache2.conf` add this line 
 
     AddHandler cgi-script .reb .r
 
 so that all files ending in .reb and .r are treated as CGI.
 
-Now as default, cgi-bin is placed at /user/lib/cgi-bin.  We want to move that to /var/www/cgi-bin
+Now as default, cgi-bin is placed at `/user/lib/cgi-bin`.  We want to move that to `/var/www/cgi-bin`
 
 See https://askubuntu.com/questions/797226/how-to-configure-cgi-in-ubuntu
 
     sudo mkdir -p /var/www/cgi-bin/
     sudo chown $USER:www-data /var/www/cgi-bin/
 
-And in /etc/apache2/conf-available/serve-cgi-bin.conf
+And in `/etc/apache2/conf-available/serve-cgi-bin.conf`
 
 change the cgi-bin path to look like this:
 
@@ -99,10 +99,10 @@ We are going to install the binaries in /sbin/
 
 You can now check to see if these are working with
 
-	# ren-c
-    r3
+    # ren-c
+    /sbin/r3
     # rebol2
-    rebol
+    /sbin/rebol
 
 ## CGI scripts 
 
