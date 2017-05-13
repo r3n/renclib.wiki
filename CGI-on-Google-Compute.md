@@ -27,9 +27,9 @@ I used the BitVise SSH Client to access my instance. My user name is Graham as i
 
 ## Where things are
 
-- Apache is at /etc/apache2
+- Apache is at `/etc/apache2`
 
-- Apache config files are at /etc/apache2
+- Apache config files are at `/etc/apache2`
 
 - Web pages are at `/var/www/html/`
 
@@ -41,7 +41,7 @@ At the end of the file `/etc/apache2/apache2.conf` add this line
 
     AddHandler cgi-script .reb .r
 
-so that all files ending in .reb and .r are treated as CGI.
+so that all files ending in `.reb` and `.r` are treated as CGI.
 
 Now as default, cgi-bin is placed at `/user/lib/cgi-bin`.  We want to move that to `/var/www/cgi-bin`
 
